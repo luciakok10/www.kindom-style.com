@@ -269,14 +269,20 @@
                 <h2 class="fw-bold mb-5">預約鑑賞</h2>
                 <div class="row justify-content-center">
                     <div class="col-md-6">
-                        <form class="row g-3">
-                            <div class="col-12"><input type="text" class="form-control" placeholder="您的姓名"></div>
-                            <div class="col-12"><input type="tel" class="form-control" placeholder="電話"></div>
-                            <div class="col-12"><textarea class="form-control" rows="3" placeholder="備註需求"></textarea>
-                            </div>
-                            <div class="col-12 mt-4"><button type="submit"
-                                    class="btn btn-primary btn-lg w-100">確認預約</button></div>
-                        </form>
+ <form class="row g-3" name="submit-to-google-sheet">
+    <div class="col-12">
+        <input type="text" name="name" class="form-control" placeholder="您的姓名" required>
+    </div>
+    <div class="col-12">
+        <input type="tel" name="phone" class="form-control" placeholder="電話" required>
+    </div>
+    <div class="col-12">
+        <textarea name="email" class="form-control" rows="3" placeholder="您的電子郵件或備註"></textarea>
+    </div>
+    <div class="col-12 mt-4">
+        <button type="submit" class="btn btn-primary btn-lg w-100">確認預約</button>
+    </div>
+</form>
                     </div>
                 </div>
             </div>
@@ -298,6 +304,20 @@
             });
 
         </script>
+        <script>
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbxa5AKfn2TJvZgOW9021kU_H4n3aL27hx4H_O7ETeAuGUMjfvQgHUDEoYHlMCJ42cy4/exec';
+  const form = document.forms['submit-to-google-sheet'];
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+      .then(response => {
+         alert('預約成功！我們將盡快與您聯繫。');
+         form.reset();
+      })
+      .catch(error => console.error('Error!', error.message));
+  });
+</script>
 </body>
 
 </html>
